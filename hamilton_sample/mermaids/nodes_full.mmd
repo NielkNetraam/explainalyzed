@@ -1,0 +1,107 @@
+flowchart TD
+    classDef hamiltonFunction fill:#b4d8e4,stroke:#333,color:#000,font-family:Helvetica
+    classDef hamiltonSource fill:#fff,stroke:#333,color:#000,font-family:Helvetica,stroke-dasharray:5 5
+    classDef hamiltonOutput fill:#FFC857,stroke:#333,color:#000,font-family:Helvetica
+    classDef hamiltonSubgraph fill:#ffd,stroke:#649fb3,color:#000,font-family:Helvetica,stroke-dasharray:5 5
+    subgraph legend[Legend]
+        legendFunction("Function")
+        legendSource["Source"]
+        legendOutput("Output")
+        legendCache[/"Cache"/]
+        legendSubgraph["Module"]
+    end
+    class legendFunction hamiltonFunction
+    class legendSource hamiltonSource
+    class legendOutput hamiltonOutput
+    class legendCache hamiltonFunction
+    class legendSubgraph hamiltonSubgraph
+    subgraph diagram[Diagram]
+        n0("customer_information")
+        n1("customer_information_deduplicated")
+        n2("customer_information_enriched")
+        n3[/"customer_information_id"/]
+        n4("customer_information_np")
+        n5("customer_information_np_consolidate")
+        n6("customer_information_np_filled")
+        n7("customer_information_np_filtered")
+        n8("customer_information_np_mapped")
+        n9["customer_information_np_raw"]
+        n10("customer_information_org")
+        n11("customer_information_org_consolidate")
+        n12("customer_information_org_deduplicated")
+        n13("customer_information_org_filled")
+        n14("customer_information_org_filtered")
+        n15("customer_information_org_mapped")
+        n16["customer_information_org_raw"]
+        n17("customer_information_with_ikb_no")
+        n18("postal_address")
+        n19("postal_address_consolidate")
+        n20("postal_address_deduplicated")
+        n21("postal_address_filled")
+        n22("postal_address_filtered")
+        n23("postal_address_mapped")
+        n24["postal_address_raw"]
+        class n0,n1,n2,n3,n4,n5,n6,n7,n8,n10,n11,n12,n13,n14,n15,n17,n18,n19,n20,n21,n22,n23 hamiltonFunction
+        class n9,n16,n24 hamiltonSource
+        class n2,n3 hamiltonOutput
+        subgraph customer_information["customer_information"]
+            n0
+            n2
+            n3
+            n17
+        end
+        class customer_information hamiltonSubgraph
+        subgraph customer_information_np["customer_information_np"]
+            n1
+            n4
+            n5
+            n6
+            n7
+            n8
+        end
+        class customer_information_np hamiltonSubgraph
+        subgraph customer_information_org["customer_information_org"]
+            n10
+            n11
+            n12
+            n13
+            n14
+            n15
+        end
+        class customer_information_org hamiltonSubgraph
+        subgraph postal_address["postal_address"]
+            n18
+            n19
+            n20
+            n21
+            n22
+            n23
+        end
+        class postal_address hamiltonSubgraph
+        n0 --> n17
+        n0 --> n3
+        n1 --> n4
+        n10 --> n0
+        n11 --> n12
+        n12 --> n10
+        n13 --> n11
+        n14 --> n13
+        n15 --> n14
+        n16 --> n15
+        n17 --> n2
+        n18 --> n2
+        n19 --> n20
+        n20 --> n18
+        n21 --> n19
+        n22 --> n21
+        n23 --> n22
+        n24 --> n23
+        n3 --> n17
+        n4 --> n0
+        n5 --> n1
+        n6 --> n5
+        n7 --> n6
+        n8 --> n7
+        n9 --> n8
+    end
+    diagram ~~~ legend

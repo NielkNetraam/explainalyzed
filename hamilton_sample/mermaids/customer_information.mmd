@@ -1,0 +1,43 @@
+flowchart TD
+    classDef hamiltonFunction fill:#b4d8e4,stroke:#333,color:#000,font-family:Helvetica
+    classDef hamiltonSource fill:#fff,stroke:#333,color:#000,font-family:Helvetica,stroke-dasharray:5 5
+    classDef hamiltonOutput fill:#FFC857,stroke:#333,color:#000,font-family:Helvetica
+    classDef hamiltonSubgraph fill:#ffd,stroke:#649fb3,color:#000,font-family:Helvetica,stroke-dasharray:5 5
+    subgraph legend[Legend]
+        legendFunction("Function")
+        legendSource["Source"]
+        legendOutput("Output")
+        legendCache[/"Cache"/]
+        legendSubgraph["Module"]
+    end
+    class legendFunction hamiltonFunction
+    class legendSource hamiltonSource
+    class legendOutput hamiltonOutput
+    class legendCache hamiltonFunction
+    class legendSubgraph hamiltonSubgraph
+    subgraph diagram[Diagram]
+        n0("customer_information")
+        n1("customer_information_enriched")
+        n2[/"customer_information_id"/]
+        n3("customer_information_np")
+        n4("customer_information_org")
+        n5("customer_information_with_ikb_no")
+        n6("postal_address")
+        class n0,n1,n2,n3,n4,n5,n6 hamiltonFunction
+        class n1,n2 hamiltonOutput
+        subgraph customer_information["customer_information"]
+            n0
+            n1
+            n2
+            n5
+        end
+        class customer_information hamiltonSubgraph
+        n0 --> n2
+        n0 --> n5
+        n2 --> n5
+        n3 --> n0
+        n4 --> n0
+        n5 --> n1
+        n6 --> n1
+    end
+    diagram ~~~ legend
